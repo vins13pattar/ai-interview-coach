@@ -2,7 +2,11 @@
   "use strict";
 
   const config = window.SITE_ANALYTICS;
-  if (!config?.token || !config.productionHosts?.includes(window.location.hostname)) return;
+  if (
+    !config?.token ||
+    !config.productionHosts?.includes(window.location.hostname)
+  )
+    return;
 
   const beacon = document.createElement("script");
   beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
